@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #050A18;
+  --color-argentina: #75AADB;
+  --color-softwhite: #F5F7FA;
+  --color-gold: #D4AF37;
+  --color-barca-red: #7A1020;
+  --color-barca-blue: #004D98;
+  --color-miami-pink: #F7A6C8;
+  --color-dark-grass: #0B2B1A;
+  --color-smoke: #7A7F87;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+:root {
+  background-color: var(--color-navy);
+  color: var(--color-softwhite);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B49431;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Cinematic Golden Particles */
+  .particles-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #D4AF37, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #D4AF37, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 50px 160px, #D4AF37, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 90px 40px, #D4AF37, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 130px 80px, #D4AF37, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    opacity: 0.15;
+    animation: particlesFloat 30s linear infinite;
+  }
+
+  @keyframes particlesFloat {
+    from { background-position: 0 0; }
+    to { background-position: 0 2000px; }
+  }
+
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #C5A028 50%, #B69119 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* Custom transitions and animations */
+.transition-reveal {
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+

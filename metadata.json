@@ -1,0 +1,8 @@
+{
+  "name": "Messi: The Quiet Genius",
+  "description": "A premium cinematic landing page concept and digital tribute to the legacy of Lionel Messi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
